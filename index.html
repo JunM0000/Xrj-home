@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新荣记 XRJ · Chinese kitchen, Lilongwe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a restaurant homepage, warm and confident
+   IDEA a lacquered red Chinese restaurant sign and menu card
+   PICTURE a steaming wok/bowl scene with lanterns, drawn large in the hero
+   COLOUR lacquer red #8c1118, gold #e3b54a, cream #fbf4e6, ink #1c1210
+   TYPE Noto Serif SC 900 display + Inter text
+   LAYOUT laptop: title left over picture right in the red band; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e6,#160d0b);--ink:light-dark(#1c1210,#f4e9d8);--red:#8c1118;--red2:#6a0c12;--gold:#e3b54a;--card:light-dark(#fff,#22150f);--line:light-dark(#ead9bd,#3a2a20);--mute:light-dark(#6b5a4d,#bba893);--green:#1e7a34}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav .brand{font:900 22px/1 "Noto Serif SC",serif;color:var(--gold);margin-right:auto;white-space:nowrap}
+nav a{color:#f6dca6;text-decoration:none;font-weight:600}
+.hero{background:var(--red);color:#fbe9c8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,4vw,48px)}
+h1{font:900 clamp(44px,7vw,84px)/1.02 "Noto Serif SC",serif;letter-spacing:-.02em;margin:0;color:var(--gold)}
+h1 small{display:block;font:800 clamp(18px,2.4vw,26px)/1.2 Inter,sans-serif;color:#fbe9c8;letter-spacing:0;margin-top:10px}
+.lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:#f6dca6}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font:800 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b-gold{background:var(--gold);color:#3a1a05}.b-line{background:transparent;color:#fbe9c8;border:2px solid #e3b54a88}.b-green{background:var(--green);color:#fff}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;color:#f6dca6;font-size:14px}
+.facts b{display:block;color:#fff;font-size:16px}
+h2{font:900 clamp(30px,4vw,44px)/1.08 "Noto Serif SC",serif;letter-spacing:-.02em;margin:0 0 6px;color:var(--red)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:var(--gold)}}
+:root[data-theme=dark] h2{color:var(--gold)}
+.sub{color:var(--mute);margin:0 0 24px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.dish b{font-size:17px}.dish .zh{font-family:"Noto Serif SC",serif;color:var(--red);font-weight:700}
+.dish .pr{font-weight:800;white-space:nowrap;align-self:start}
+.dish small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:9px;background:#f9e3b3;color:#6a3a00;margin-left:6px;vertical-align:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:16px}
+.panel h3{margin:0 0 4px;font:900 26px/1.1 "Noto Serif SC",serif;color:var(--red)}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.done{margin-top:12px;padding:12px;border-radius:10px;background:#e7f4ea;color:#14501f;font-size:14px;overflow-wrap:anywhere}
+.done a{color:#14501f;font-weight:800}
+footer{background:var(--red2);color:#f6dca6}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px}
+footer b{color:var(--gold);display:block;margin-bottom:4px}
+.sample{font-size:13px;opacity:.75;margin-top:22px}
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.panel{position:static}.fig{min-height:280px}}
+@media(max-width:600px){.menu,.fgrid{grid-template-columns:minmax(0,1fr)}nav a.hide{display:none}}
+@media(prefers-reduced-motion:reduce){.steam{animation:none!important}}
+.steam{animation:rise 3.2s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-26px);opacity:0}}
+</style>
+</head><body>
+
+
+<header class="hero band">
+  <div class="wrap">
+    <nav><span class="brand">新荣记 XRJ</span><a href="#menu">Menu</a><a href="#book">Book</a><a class="hide" href="#visit">Visit</a></nav>
+    <div class="hgrid">
+      <div>
+        <h1>新荣记<small>Xinrongji · Chinese kitchen, Lilongwe</small></h1>
+        <p class="lead">Hand-pulled noodles, wok dishes and Sichuan classics, cooked to order. Eat in, take away or book a table for your group.</p>
+        <div class="btns"><a class="btn b-gold" href="#menu">See the menu</a><a class="btn b-line" href="#book">Book a table</a></div>
+        <div class="facts"><div><b>Open daily</b>11:00 – 22:00</div><div><b>Area 46</b>Grand Business Park</div><div><b>Private room</b>up to 20 guests</div></div>
+      </div>
+      <div class="fig" id="scene" role="img" aria-label="A steaming bowl of noodles with chopsticks under red lanterns"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="menu">
+  <div class="wrap two">
+    <div>
+      <h2>Menu highlights</h2>
+      <p class="sub">A few favourites. The full menu with every dish and drink, always up to date, is at <b>menu.xrj.app</b>.</p>
+      <div class="menu" id="dishes"></div>
+      <p style="margin-top:22px"><a class="btn b-gold" href="https://menu.xrj.app">Open the full menu</a></p>
+    </div>
+    <form class="panel" id="book" novalidate>
+      <h3>📅 Book a table</h3>
+      <p class="note" style="margin-top:0">We confirm every booking on WhatsApp.</p>
+      <label for="bn">Name</label><input id="bn" required autocomplete="name">
+      <label for="bp">Phone</label><input id="bp" type="tel" required autocomplete="tel">
+      <div class="row"><div><label for="bd">Date</label><input id="bd" type="date" required></div><div><label for="bt">Time</label><select id="bt"></select></div></div>
+      <div class="row"><div><label for="bg">Guests</label><input id="bg" type="number" min="1" max="60" value="4"></div><div><label for="bs">Seating</label><select id="bs"><option>Main hall</option><option>Private room</option><option>Outside</option></select></div></div>
+      <label for="bo">Note (optional)</label><textarea id="bo" rows="2" placeholder="Birthday, high chair, allergies…"></textarea>
+      <button class="btn b-green" type="submit" style="width:100%;justify-content:center;margin-top:14px">Send on WhatsApp ➜</button>
+      <div id="bres" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" id="visit">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><b>Visit</b>Area 46, Grand Business Park<br>Lilongwe, Malawi</div>
+      <div><b>Hours</b>Monday – Sunday<br>11:00 – 22:00</div>
+      <div><b>Contact</b>WhatsApp +265 555 123 456<br>xrj.app</div>
+    </div>
+    <p class="sample">Sample page: dishes, prices and the phone number are examples.</p>
+  </div>
+</footer>
+
+<script>
+{
+const WA = '265555123456';
+const D = [
+  ['Kung Pao Chicken', '宫保鸡丁', 18000, 'Chicken, peanuts, dried chilli, Sichuan pepper', 'Popular'],
+  ['Hand-pulled Beef Noodles', '兰州牛肉面', 15000, 'Clear beef broth, coriander, chilli oil', 'Chef'],
+  ['Mapo Tofu', '麻婆豆腐', 12000, 'Silken tofu, minced beef, chilli bean sauce', ''],
+  ['Sweet & Sour Pork', '咕噜肉', 17000, 'Crisp pork, pineapple, peppers', ''],
+  ['Smashed Cucumber Salad', '拍黄瓜', 6000, 'Garlic, black vinegar, sesame', ''],
+  ['Pork & Chive Dumplings (12)', '韭菜猪肉饺', 11000, 'Boiled or pan-fried', 'Popular'],
+];
+document.getElementById('dishes').innerHTML = D.map(([en, zh, p, d, t]) => `<div class="dish"><span><b>${en}</b>${t ? `<span class="tag">${t}</span>` : ''}<br><span class="zh">${zh}</span></span><span class="pr">MK ${p.toLocaleString('en-US')}</span><small>${d}</small></div>`).join('');
+
+// booking form
+const pad = (n) => String(n).padStart(2, '0');
+const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const bd = document.getElementById('bd'); bd.min = today; bd.value = today;
+const bt = document.getElementById('bt'); let o = ''; for (let h = 11; h <= 21; h++) for (const m of ['00', '30']) o += `<option${h === 19 && m === '00' ? ' selected' : ''}>${pad(h)}:${m}</option>`; bt.innerHTML = o;
+document.getElementById('book').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = (id) => document.getElementById(id).value.trim();
+  const res = document.getElementById('bres');
+  if (!v('bn') || !v('bp')) { res.hidden = false; res.className = 'done'; res.style.background = '#fde8e8'; res.style.color = '#8c1118'; res.textContent = 'Please fill in your name and phone.'; return; }
+  const [y, m, d] = v('bd').split('-');
+  const msg = `📅 订座 Booking request\n姓名 Name: ${v('bn')}\n电话 Phone: ${v('bp')}\n日期 Date: ${d}/${m}/${y}\n时间 Time: ${v('bt')}\n人数 Guests: ${v('bg')}\n座位 Seating: ${v('bs')}` + (v('bo') ? `\n备注 Note: ${v('bo').replace(/\n/g, ' ')}` : '');
+  const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  res.hidden = false; res.className = 'done'; res.removeAttribute('style');
+  res.innerHTML = '';
+  const a = document.createElement('a'); a.href = url; a.textContent = 'Open WhatsApp and tap Send ➜';
+  res.append('Your request is ready. ', a, document.createElement('br'), 'We reply to confirm your table.');
+});
+
+// hero picture: lanterns, steaming bowl, chopsticks
+const s = document.getElementById('scene');
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight, cx = W * 0.52, by = H * 0.78, r = Math.min(W * 0.36, H * 0.42);
+  const lantern = (x, y, k) => `<g transform="translate(${x},${y}) scale(${k})"><line x1="0" y1="-60" x2="0" y2="-30" stroke="#e3b54a" stroke-width="2"/><rect x="-14" y="-34" width="28" height="8" rx="2" fill="#e3b54a"/><ellipse cx="0" cy="0" rx="34" ry="30" fill="#d4232c"/><ellipse cx="-10" cy="-6" rx="10" ry="18" fill="#ef4b4f" opacity=".7"/><path d="M-34 0h68M-30-14h60M-30 14h60" stroke="#a5141b" stroke-width="2" fill="none"/><rect x="-14" y="26" width="28" height="8" rx="2" fill="#e3b54a"/><path d="M-6 34v22M0 34v26M6 34v22" stroke="#e3b54a" stroke-width="2"/></g>`;
+  const steam = [-0.35, 0, 0.35].map((f, i) => `<path class="steam" style="animation-delay:${i * 0.9}s" d="M${cx + f * r} ${by - r * 0.62} c ${-r * 0.12} ${-r * 0.18}, ${r * 0.12} ${-r * 0.3}, 0 ${-r * 0.5}" stroke="#fbe9c8" stroke-width="${Math.max(4, r * 0.035)}" stroke-linecap="round" fill="none" opacity=".8"/>`).join('');
+  s.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <circle cx="${cx}" cy="${by - r * 0.55}" r="${r * 1.05}" fill="#a2151d"/>
+    <circle cx="${cx}" cy="${by - r * 0.55}" r="${r * 0.82}" fill="none" stroke="#e3b54a" stroke-width="2" stroke-dasharray="2 8" opacity=".6"/>
+    ${lantern(W * 0.12, H * 0.2, Math.max(0.7, r / 160))}${lantern(W * 0.9, H * 0.14, Math.max(0.6, r / 190))}
+    <ellipse cx="${cx}" cy="${by + 6}" rx="${r * 1.02}" ry="${r * 0.14}" fill="#5a0a10" opacity=".55"/>
+    ${steam}
+    <ellipse cx="${cx}" cy="${by - r * 0.5}" rx="${r}" ry="${r * 0.22}" fill="#f2c46a"/>
+    <path d="M${cx - r * 0.86} ${by - r * 0.52} q ${r * 0.3} ${-r * 0.12} ${r * 0.6} 0 t ${r * 0.6} 0 t ${r * 0.55} 0" stroke="#d99a2b" stroke-width="${r * 0.05}" fill="none"/>
+    <circle cx="${cx - r * 0.3}" cy="${by - r * 0.56}" r="${r * 0.1}" fill="#3c8d3a"/><circle cx="${cx + r * 0.25}" cy="${by - r * 0.55}" r="${r * 0.12}" fill="#7a2b12"/><circle cx="${cx + r * 0.05}" cy="${by - r * 0.6}" r="${r * 0.07}" fill="#3c8d3a"/>
+    <path d="M${cx - r} ${by - r * 0.5} a ${r} ${r * 0.95} 0 0 0 ${r * 2} 0 z" fill="#fbf4e6"/>
+    <path d="M${cx - r} ${by - r * 0.5} a ${r} ${r * 0.95} 0 0 0 ${r * 2} 0" fill="none" stroke="#d6c4a3" stroke-width="2"/>
+    <path d="M${cx - r * 0.82} ${by - r * 0.18} h ${r * 1.64}" stroke="#2a5aa8" stroke-width="${r * 0.05}"/>
+    <path d="M${cx - r * 0.7} ${by - r * 0.06} h ${r * 1.4}" stroke="#2a5aa8" stroke-width="${r * 0.02}"/>
+    <rect x="${cx - r * 0.3}" y="${by + r * 0.38}" width="${r * 0.6}" height="${r * 0.1}" rx="${r * 0.04}" fill="#f2e5c9"/>
+    <g transform="rotate(-24 ${cx + r * 0.5} ${by - r * 0.7})"><rect x="${cx + r * 0.2}" y="${by - r * 1.25}" width="${r * 0.05}" height="${r * 1.1}" rx="${r * 0.02}" fill="#3a1a05"/><rect x="${cx + r * 0.32}" y="${by - r * 1.22}" width="${r * 0.05}" height="${r * 1.1}" rx="${r * 0.02}" fill="#5a2a0a"/></g>
+  </svg>`;
+};
+const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+
+</body></html>
