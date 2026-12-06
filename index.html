@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>新荣记 XRJ · Chinese kitchen, Lilongwe</title>
+<title>新荣记 XRJ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -60,19 +60,28 @@ footer b{color:var(--gold);display:block;margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){.steam{animation:none!important}}
 .steam{animation:rise 3.2s ease-in-out infinite}
 @keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-26px);opacity:0}}
+.feat{background:var(--card);border-block:1px solid var(--line)}
+.fgrid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.feat p{font-size:17px;max-width:36em}
+.tent{position:relative;min-height:300px}.tent>svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.chip{background:#f9e3b3;color:#6a3a00;border-radius:20px;padding:6px 14px;font-weight:800;font-size:14px}
+.map{border:0;width:100%;height:360px;border-radius:16px;display:block;background:var(--line)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.fgrid2,.loc{grid-template-columns:minmax(0,1fr)}}
+.lsw{border:1.5px solid #e3b54a88;border-radius:16px;padding:2px 12px}
 </style>
 </head><body>
 
 
 <header class="hero band">
   <div class="wrap">
-    <nav><span class="brand">新荣记 XRJ</span><a href="#menu">Menu</a><a href="#book">Book</a><a class="hide" href="#visit">Visit</a></nav>
+    <nav><span class="brand" id="sbrand">新荣记 XRJ</span><a href="#menu" data-zh="菜单">Menu</a><a href="#book" data-zh="订座">Booking</a><a class="hide" href="#features" data-zh="特色">Features</a><a class="hide" href="#location" data-zh="位置">Location</a><a class="hide" href="#visit" data-zh="联系">Contacts</a><a href="#" id="lsw" class="lsw">中文</a></nav>
     <div class="hgrid">
       <div>
-        <h1>新荣记<small>Xinrongji · Chinese kitchen, Lilongwe</small></h1>
-        <p class="lead">Hand-pulled noodles, wok dishes and Sichuan classics, cooked to order. Eat in, take away or book a table for your group.</p>
-        <div class="btns"><a class="btn b-gold" href="#menu">See the menu</a><a class="btn b-line" href="#book">Book a table</a></div>
-        <div class="facts"><div><b>Open daily</b>11:00 – 22:00</div><div><b>Area 46</b>Grand Business Park</div><div><b>Private room</b>up to 20 guests</div></div>
+        <h1><span id="sname">新荣记</span><small id="stag"></small></h1>
+        <p class="lead" id="slead"></p>
+        <div class="btns"><a class="btn b-gold" id="smenu2" href="#menu" data-zh="查看菜单">See the menu</a><a class="btn b-line" href="#book" data-zh="预订餐位">Book a table</a></div>
+        <div class="facts" id="sfacts"></div>
       </div>
       <div class="fig" id="scene" role="img" aria-label="A steaming bowl of noodles with chopsticks under red lanterns"></div>
     </div>
@@ -82,48 +91,94 @@ footer b{color:var(--gold);display:block;margin-bottom:4px}
 <section class="band" id="menu">
   <div class="wrap two">
     <div>
-      <h2>Menu highlights</h2>
-      <p class="sub">A few favourites. The full menu with every dish and drink, always up to date, is at <b>menu.xrj.app</b>.</p>
+      <h2 data-zh="招牌推荐">Menu highlights</h2>
+      <p class="sub" id="ssub"></p>
       <div class="menu" id="dishes"></div>
-      <p style="margin-top:22px"><a class="btn b-gold" href="https://menu.xrj.app">Open the full menu</a></p>
+      <p style="margin-top:22px"><a class="btn b-gold" id="smenu" href="#" data-zh="查看完整菜单">Open the full menu</a></p>
     </div>
     <form class="panel" id="book" novalidate>
-      <h3>📅 Book a table</h3>
-      <p class="note" style="margin-top:0">We confirm every booking on WhatsApp.</p>
-      <label for="bn">Name</label><input id="bn" required autocomplete="name">
-      <label for="bp">Phone</label><input id="bp" type="tel" required autocomplete="tel">
-      <div class="row"><div><label for="bd">Date</label><input id="bd" type="date" required></div><div><label for="bt">Time</label><select id="bt"></select></div></div>
-      <div class="row"><div><label for="bg">Guests</label><input id="bg" type="number" min="1" max="60" value="4"></div><div><label for="bs">Seating</label><select id="bs"><option>Main hall</option><option>Private room</option><option>Outside</option></select></div></div>
-      <label for="bo">Note (optional)</label><textarea id="bo" rows="2" placeholder="Birthday, high chair, allergies…"></textarea>
-      <button class="btn b-green" type="submit" style="width:100%;justify-content:center;margin-top:14px">Send on WhatsApp ➜</button>
+      <h3 data-zh="📅 订座">📅 Booking</h3>
+      <p class="note" style="margin-top:0" data-zh="所有预订均通过 WhatsApp 确认。">We confirm every booking on WhatsApp.</p>
+      <label for="bn" data-zh="姓名">Name</label><input id="bn" required autocomplete="name">
+      <label for="bp" data-zh="电话">Phone</label><input id="bp" type="tel" required autocomplete="tel">
+      <div class="row"><div><label for="bd" data-zh="日期">Date</label><input id="bd" type="date" required></div><div><label for="bt" data-zh="时间">Time</label><select id="bt"></select></div></div>
+      <div class="row"><div><label for="bg" data-zh="人数">Guests</label><input id="bg" type="number" min="1" max="60" value="4"></div><div><label for="bs" data-zh="座位">Seating</label><select id="bs"><option value="Main hall" data-zh="大厅">Main hall</option><option value="Chinese tent" data-zh="中式帐篷">Chinese tent</option></select></div></div>
+      <label for="bo" data-zh="备注（可选）">Note (optional)</label><textarea id="bo" rows="2" placeholder="Birthday, high chair, allergies…" data-zh-ph="生日、儿童椅、过敏…"></textarea>
+      <button class="btn b-green" type="submit" style="width:100%;justify-content:center;margin-top:14px" data-zh="通过 WhatsApp 发送 ➜">Send on WhatsApp ➜</button>
       <div id="bres" hidden></div>
     </form>
+  </div>
+</section>
+
+<section class="band feat" id="features">
+  <div class="wrap fgrid2">
+    <div><h2 id="ftitle">Dine in a Chinese tent</h2><p id="ftext"></p><div class="chips" id="fchips"></div></div>
+    <div class="tent" id="tent" role="img" aria-label="A traditional Chinese tent with a round table"></div>
+  </div>
+</section>
+
+<section class="band" id="location">
+  <div class="wrap loc">
+    <div><h2 data-zh="位置">Location</h2><p id="laddr" style="font-size:17px"></p><p><a class="btn b-gold" id="ldir" href="#" target="_blank" rel="noopener" data-zh="导航前往">Get directions</a></p></div>
+    <iframe class="map" id="lmap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
 
 <footer class="band" id="visit">
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Visit</b>Area 46, Grand Business Park<br>Lilongwe, Malawi</div>
-      <div><b>Hours</b>Monday – Sunday<br>11:00 – 22:00</div>
-      <div><b>Contact</b>WhatsApp +265 555 123 456<br>xrj.app</div>
+      <div><b data-zh="地址">Visit</b><span id="faddr"></span></div>
+      <div><b data-zh="营业时间">Hours</b><span id="fhours"></span></div>
+      <div><b data-zh="联系方式">Contact</b><span id="fcontact"></span></div>
     </div>
-    <p class="sample">Sample page: dishes, prices and the phone number are examples.</p>
   </div>
 </footer>
 
+<script id="site-data">window.SITE={"brand":"新荣记 XinRongJi","name":"新荣记","tagline":"Xinrongji · Chinese Cuisine · Lilongwe","intro":"Experience the essence of authentic Chinese cuisine at XinRongJi.","feat_title":"Dine in a traditional Chinese tent","features":"Experience a traditional dining experience in our Chinese tents, fitted with artisan Chinese round tables that seat up to 26 people. Expect service tailored to Chinese fine dining from our experienced staff.","chips":["Traditional tents","Round tables up to 26","Chinese fine-dining service"],"map":"Grand Business Park, Area 46, Lilongwe, Malawi","zh":{"tagline":"新荣记 · 中餐 · 利隆圭","intro":"在新荣记，品味正宗中国菜的精髓。","facts":[{"t":"每天营业","v":"11:00 – 22:00"},{"t":"堂食","v":"及外带"},{"t":"中式帐篷","v":"最多 26 人"}],"feat_title":"传统中式帐篷用餐","features":"在我们的传统中式帐篷中体验地道的用餐氛围：帐篷内配有手工中式圆桌，最多可容纳 26 人。经验丰富的团队为您提供中式高端餐饮服务。","chips":["传统中式帐篷","圆桌最多 26 人","中式高端服务"],"address":"Grand Business Park, Area 46\n利隆圭，马拉维","hours":"每天\n11:00 – 22:00"},"facts":[{"t":"Open every day","v":"11:00 – 22:00"},{"t":"Dine-in","v":"& take-away"},{"t":"Chinese tents","v":"up to 26 guests"}],"address":"Grand Business Park, Area 46\nLilongwe, Malawi","hours":"Every day\n11:00 – 22:00","phone":"","email":"","wa":"","menu_url":"https://menu.xrj.app","currency":"MK","dishes":[{"en":"Smashed Cucumber Salad","zh":"凉拌黄瓜","price":18000,"tag":"Popular"},{"en":"Fried Peanuts","zh":"花生米","price":18000,"tag":"Popular"},{"en":"Spiced Braised Beef","zh":"卤牛肉","price":38000,"tag":"Popular"},{"en":"Stir-Fried Beef with Chili","zh":"小炒牛肉","price":45000,"tag":"Popular"},{"en":"Soy-Pickled Radish","zh":"酱萝卜","price":18000,"tag":"Popular"},{"en":"Celery Cashew","zh":"西芹腰果","price":48000,"tag":"Popular"}]};</script>
 <script>
 {
-const WA = '265555123456';
-const D = [
-  ['Kung Pao Chicken', '宫保鸡丁', 18000, 'Chicken, peanuts, dried chilli, Sichuan pepper', 'Popular'],
-  ['Hand-pulled Beef Noodles', '兰州牛肉面', 15000, 'Clear beef broth, coriander, chilli oil', 'Chef'],
-  ['Mapo Tofu', '麻婆豆腐', 12000, 'Silken tofu, minced beef, chilli bean sauce', ''],
-  ['Sweet & Sour Pork', '咕噜肉', 17000, 'Crisp pork, pineapple, peppers', ''],
-  ['Smashed Cucumber Salad', '拍黄瓜', 6000, 'Garlic, black vinegar, sesame', ''],
-  ['Pork & Chive Dumplings (12)', '韭菜猪肉饺', 11000, 'Boiled or pan-fried', 'Popular'],
-];
-document.getElementById('dishes').innerHTML = D.map(([en, zh, p, d, t]) => `<div class="dish"><span><b>${en}</b>${t ? `<span class="tag">${t}</span>` : ''}<br><span class="zh">${zh}</span></span><span class="pr">MK ${p.toLocaleString('en-US')}</span><small>${d}</small></div>`).join('');
+const SD = window.SITE || {};
+let LG = 'en'; try { LG = localStorage.getItem('xrj_site_lang') || ((navigator.language || '').indexOf('zh') === 0 ? 'zh' : 'en'); } catch (e) {}
+const ZH = LG === 'zh', T = (en, zh) => (ZH ? zh : en);
+const c = (k) => (ZH && SD.zh && SD.zh[k] && (!Array.isArray(SD.zh[k]) || SD.zh[k].length) ? SD.zh[k] : SD[k]);
+document.documentElement.lang = ZH ? 'zh' : 'en';
+if (ZH) { document.querySelectorAll('[data-zh]').forEach((el) => { el.textContent = el.getAttribute('data-zh'); }); document.querySelectorAll('[data-zh-ph]').forEach((el) => { el.placeholder = el.getAttribute('data-zh-ph'); }); }
+const lsw = document.getElementById('lsw'); lsw.textContent = ZH ? 'EN' : '中文';
+lsw.addEventListener('click', (e) => { e.preventDefault(); try { localStorage.setItem('xrj_site_lang', ZH ? 'en' : 'zh'); } catch (er) {} location.reload(); });
+const WA = String(SD.wa || '').replace(/\D/g, '');
+const TAGZ = { 'Popular': '热卖', 'Chef': '主厨推荐', "Today's special": '今日特色' };
+const D = (SD.dishes || []).map((x) => (ZH && x.zh ? [x.zh, x.en, x.price, x.desc || '', TAGZ[x.tag] || x.tag || ''] : [x.en, x.zh, x.price, x.desc || '', x.tag || '']));
+const tx = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ''; };
+const ml = (id, v) => { const el = document.getElementById(id); if (!el) return; el.textContent = ''; String(v || '').split('\n').forEach((line, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(line)); }); };
+tx('sbrand', SD.brand); tx('sname', SD.name); tx('stag', c('tagline')); tx('slead', c('intro')); document.title = (SD.brand || '新荣记 XRJ') + (c('tagline') ? ' · ' + c('tagline') : '');
+document.getElementById('sfacts').innerHTML = (c('facts') || []).filter((f) => f.t || f.v).map((f) => `<div><b></b><span></span></div>`).join('');
+[...document.querySelectorAll('#sfacts > div')].forEach((el, i) => { const f = (c('facts') || []).filter((x) => x.t || x.v)[i]; el.querySelector('b').textContent = f.t; el.querySelector('span').textContent = f.v; });
+tx('ssub', SD.menu_url ? T('A few favourites. The full menu with every dish and drink, always up to date, is online.', '精选几道招牌菜。完整菜单（含全部菜品和酒水）随时在线更新。') : T('A few favourites from our kitchen.', '精选几道招牌菜。'));
+const mu = document.getElementById('smenu'); if (SD.menu_url) mu.href = SD.menu_url; else mu.parentNode.removeChild(mu);
+ml('faddr', c('address')); ml('fhours', c('hours')); ml('fcontact', [WA ? 'WhatsApp +' + WA : '', SD.phone ? T('Tel ', '电话 ') + SD.phone : '', SD.email || ''].filter(Boolean).join('\n'));
+if (!WA) { const bk = document.getElementById('book'); if (bk) bk.parentNode.removeChild(bk); document.querySelectorAll('a[href="#book"]').forEach((a) => a.parentNode && a.parentNode.removeChild(a)); }
+
+// features + location (Google Maps embed, no key needed)
+tx('ftitle', c('feat_title') || T('Dine in a Chinese tent', '中式帐篷用餐')); tx('ftext', c('features'));
+document.getElementById('fchips').innerHTML = ''; (c('chips') || []).forEach((c) => { const sp = document.createElement('span'); sp.className = 'chip'; sp.textContent = c; document.getElementById('fchips').appendChild(sp); });
+if (!c('features')) { const fe = document.getElementById('features'); fe.parentNode.removeChild(fe); }
+ml('laddr', c('address'));
+const mq = encodeURIComponent(SD.map || String(c('address') || '').replace(/\n/g, ', '));
+if (mq) { document.getElementById('lmap').src = 'https://www.google.com/maps?q=' + mq + '&output=embed'; document.getElementById('ldir').href = 'https://www.google.com/maps/search/?api=1&query=' + mq; }
+else { const lo = document.getElementById('location'); lo.parentNode.removeChild(lo); }
+const tentEl = document.getElementById('tent');
+if (tentEl) { const drawTent = () => { const W = tentEl.clientWidth, H = tentEl.clientHeight, cx = W / 2, top = H * 0.08, base = H * 0.62, w = Math.min(W * 0.9, H * 1.3);
+  tentEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><ellipse cx="${cx}" cy="${H * 0.93}" rx="${w * 0.55}" ry="${H * 0.05}" fill="#00000022"/>
+  <path d="M${cx} ${top} Q ${cx - w * 0.18} ${base * 0.55} ${cx - w / 2} ${base} L ${cx + w / 2} ${base} Q ${cx + w * 0.18} ${base * 0.55} ${cx} ${top} Z" fill="#8c1118"/>
+  <path d="M${cx} ${top} Q ${cx - w * 0.06} ${base * 0.55} ${cx - w * 0.16} ${base} L ${cx + w * 0.16} ${base} Q ${cx + w * 0.06} ${base * 0.55} ${cx} ${top} Z" fill="#a2151d"/>
+  <path d="M${cx - w / 2} ${base} h ${w}" stroke="#e3b54a" stroke-width="6"/>${[...Array(9)].map((_, i) => `<path d="M${cx - w / 2 + (i + 0.5) * w / 9} ${base} q ${w / 36} ${H * 0.05} ${w / 18} 0" fill="#e3b54a"/>`).join('')}
+  <rect x="${cx - w * 0.44}" y="${base}" width="${w * 0.88}" height="${H * 0.3}" fill="#f6dca6"/><rect x="${cx - w * 0.1}" y="${base}" width="${w * 0.2}" height="${H * 0.3}" fill="#3a1a05" opacity=".85"/>
+  <ellipse cx="${cx}" cy="${H * 0.86}" rx="${w * 0.26}" ry="${H * 0.045}" fill="#7a2b12"/><ellipse cx="${cx}" cy="${H * 0.85}" rx="${w * 0.22}" ry="${H * 0.03}" fill="#a0522d"/>
+  <circle cx="${cx}" cy="${top}" r="${Math.max(5, w * 0.018)}" fill="#e3b54a"/><path d="M${cx} ${top} v ${-H * 0.05}" stroke="#e3b54a" stroke-width="3"/></svg>`; };
+  new ResizeObserver(drawTent).observe(tentEl); }
+if (!D.length) { const mn = document.getElementById('dishes'); if (mn) mn.innerHTML = ''; }
+const E = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.getElementById('dishes').innerHTML = D.map(([en, zh, p, d, t]) => `<div class="dish"><span><b>${E(en)}</b>${t ? `<span class="tag">${E(t)}</span>` : ''}<br><span class="zh">${E(zh)}</span></span><span class="pr">${E(SD.currency || 'MK')} ${Number(p || 0).toLocaleString('en-US')}</span>${d ? `<small>${E(d)}</small>` : ''}</div>`).join('');
 
 // booking form
 const pad = (n) => String(n).padStart(2, '0');
@@ -134,14 +189,14 @@ document.getElementById('book').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = (id) => document.getElementById(id).value.trim();
   const res = document.getElementById('bres');
-  if (!v('bn') || !v('bp')) { res.hidden = false; res.className = 'done'; res.style.background = '#fde8e8'; res.style.color = '#8c1118'; res.textContent = 'Please fill in your name and phone.'; return; }
+  if (!v('bn') || !v('bp')) { res.hidden = false; res.className = 'done'; res.style.background = '#fde8e8'; res.style.color = '#8c1118'; res.textContent = T('Please fill in your name and phone.', '请填写姓名和电话。'); return; }
   const [y, m, d] = v('bd').split('-');
   const msg = `📅 订座 Booking request\n姓名 Name: ${v('bn')}\n电话 Phone: ${v('bp')}\n日期 Date: ${d}/${m}/${y}\n时间 Time: ${v('bt')}\n人数 Guests: ${v('bg')}\n座位 Seating: ${v('bs')}` + (v('bo') ? `\n备注 Note: ${v('bo').replace(/\n/g, ' ')}` : '');
   const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   res.hidden = false; res.className = 'done'; res.removeAttribute('style');
   res.innerHTML = '';
-  const a = document.createElement('a'); a.href = url; a.textContent = 'Open WhatsApp and tap Send ➜';
-  res.append('Your request is ready. ', a, document.createElement('br'), 'We reply to confirm your table.');
+  const a = document.createElement('a'); a.href = url; a.textContent = T('Open WhatsApp and tap Send ➜', '打开 WhatsApp 并点击发送 ➜');
+  res.append(T('Your request is ready. ', '预订信息已准备好。'), a, document.createElement('br'), T('We reply to confirm your table.', '我们会回复确认您的座位。'));
 });
 
 // hero picture: lanterns, steaming bowl, chopsticks
