@@ -195,13 +195,21 @@ lang.addEventListener('click', () => { try { localStorage.setItem('xrj_site_lang
 
 // ---------- booking → WhatsApp
 const pad = (n) => String(n).padStart(2, '0'); const now = new Date(), today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-const bd = document.getElementById('bd'); bd.min = today; bd.value = today;
+const bd = document.getElementById('bd'); bd.min = today; bd.value = today; { const mx = new Date(); mx.setMonth(mx.getMonth() + 6); bd.max = `${mx.getFullYear()}-${pad(mx.getMonth() + 1)}-${pad(mx.getDate())}`; }
 let o = ''; for (let h = 11; h <= 21; h++) for (const mm of ['00', '30']) o += `<option${h === 19 && mm === '00' ? ' selected' : ''}>${pad(h)}:${mm}</option>`; document.getElementById('bt').innerHTML = o;
 // 4.9: the request goes straight to the restaurant (book.xrj.app → POS); WhatsApp only if that is not reachable
 const API = 'https://book.xrj.app';
 document.getElementById('book').addEventListener('submit', async (e) => {
   e.preventDefault(); const v = (id) => document.getElementById(id).value.trim(), res = document.getElementById('res'), btn = e.target.querySelector('button[type=submit]'); res.hidden = false;
   if (!v('bn') || v('bp').replace(/\D/g, '').length < 7) { res.className = 'res err'; res.textContent = T('Please fill in your name and a phone number.', '请填写姓名和电话号码。'); return; }
+  // 4.9.2: only real dates from today up to 6 months ahead, opening hours, and not a time that has passed
+  const dv = v('bd'), dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dv), dd = dm ? new Date(+dm[1], +dm[2] - 1, +dm[3]) : null;
+  const max = new Date(); max.setMonth(max.getMonth() + 6);
+  const tm = /^(\d{2}):(\d{2})$/.exec(v('bt')), mins = tm ? +tm[1] * 60 + +tm[2] : -1;
+  const badDate = !dd || dd.getFullYear() !== +dm[1] || dd.getMonth() !== +dm[2] - 1 || dd.getDate() !== +dm[3] || dv < today || dd > max;
+  if (badDate) { res.className = 'res err'; res.textContent = T('Please choose a date from today up to 6 months ahead.', '请选择今天起 6 个月内的日期。'); document.getElementById('bd').focus(); return; }
+  if (mins < 11 * 60 || mins > 21 * 60 + 30 || (dv === today && mins < now.getHours() * 60 + now.getMinutes() + 30)) { res.className = 'res err'; res.textContent = T('Please choose a time between 11:00 and 21:30, at least 30 minutes from now.', '请选择 11:00–21:30 之间、至少 30 分钟之后的时间。'); return; }
+  const gn = parseInt(v('bg'), 10); if (!(gn >= 1 && gn <= 60)) { res.className = 'res err'; res.textContent = T('Guests: 1 to 60.', '人数：1–60 位。'); return; }
   const body = { name: v('bn'), phone: v('bp'), date: v('bd'), time: v('bt'), guests: v('bg'), seating: v('bs'), note: v('bo'), lang: LG, website: v('bw') };
   btn.disabled = true; res.className = 'res'; res.textContent = T('Sending…', '正在发送…');
   try {
@@ -209,6 +217,7 @@ document.getElementById('book').addEventListener('submit', async (e) => {
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) { res.className = 'res'; res.textContent = T(`Thank you! Your request ${j.ref} has reached us. We will confirm on WhatsApp shortly.`, `谢谢！您的预订请求 ${j.ref} 已收到，我们会尽快通过 WhatsApp 确认。`); e.target.reset(); document.getElementById('bd').value = today; return; }
     if (j.error === 'too_many') throw new Error(T('Too many requests — please message us on WhatsApp.', '请求过多——请通过 WhatsApp 联系我们。'));
+    if (j.error === 'date' || j.error === 'time') { res.className = 'res err'; res.textContent = j.error === 'date' ? T('Please choose a date from today up to 6 months ahead.', '请选择今天起 6 个月内的日期。') : T('Please choose a time between 11:00 and 21:30, at least 30 minutes from now.', '请选择 11:00–21:30 之间、至少 30 分钟之后的时间。'); return; }
     throw new Error(j.error === 'name_phone' ? T('Please check your name and phone.', '请检查姓名和电话。') : 'x');
   } catch (err) {
     const [y, m, d] = body.date.split('-');
